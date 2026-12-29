@@ -56,6 +56,13 @@ case "$PROVIDER" in
     if patch_present; then
       log "kernel patch already applied"
     else
+      if ! git -C "$KERNEL" apply --check "$PATCH" 2>/dev/null; then
+        # A previous sync can leave untracked files from the patch behind while the tracked hooks were
+        # reset by repo sync's clean step. Remove only the known KSU/SUSFS paths before re-applying.
+        git -C "$KERNEL" clean -fdq -- \
+          drivers/kernelsu fs/susfs.c include/linux/susfs.h include/linux/susfs_def.h \
+          arch/arm64/configs/ksu.config 2>/dev/null || true
+      fi
       git -C "$KERNEL" apply --check "$PATCH" \
         || die "kernel patch cannot apply to $KERNEL (has the kernel tree diverged?)"
       git -C "$KERNEL" apply "$PATCH"
