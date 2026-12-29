@@ -1,0 +1,34 @@
+# Note: This code is purely AI-generated.
+# Validate root add-on patch applicability, config scripts and pinned upstream assets.
+name: validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: shell syntax + shellcheck
+        run: |
+          for s in scripts/*.sh; do bash -n "$s"; done
+          if command -v shellcheck >/dev/null; then shellcheck -S warning -x scripts/*.sh; fi
+
+      - name: verify patch applies to clean kernel
+        run: |
+          set -eu
+          git clone --depth 1 -b lineage-24.0 \
+            https://github.com/octal-illumination/android_kernel_realme_sm6150.git "$RUNNER_TEMP/kernel"
+          git -C "$RUNNER_TEMP/kernel" apply --check \
+            "$GITHUB_WORKSPACE/patches/kernel/0001-KernelSU-Next-v3.1.0-legacy-susfs-v2.patch"
+          echo "kernel patch applies cleanly"
+
+      - name: verify upstream assets (sha256)
+        run: |
+          bash scripts/fetch-upstreams.sh "$RUNNER_TEMP/prebuilts"
+          ls -lh "$RUNNER_TEMP/prebuilts"

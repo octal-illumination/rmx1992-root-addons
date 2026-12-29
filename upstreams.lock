@@ -1,0 +1,9 @@
+# Note: This code is purely AI-generated.
+# rmx1992-root-addons upstream lock — pipe-separated: kind|name|url|ref|sha256
+# KernelSU-Next assets are the v3.1.0 release matching the integrated legacy-susfs-v2 kernel ABI.
+asset|KernelSU_Next_v3.1.0_33024-release.apk|https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.1.0/KernelSU_Next_v3.1.0_33024-release.apk|v3.1.0|5bf844d1431127dbb76042e9341de19216fdd7d394c01b3c96cc21216c8c69a5
+asset|ksud-aarch64-linux-android|https://github.com/KernelSU-Next/KernelSU-Next/releases/download/v3.1.0/ksud-aarch64-linux-android|v3.1.0|93795f1422a27c0a0b303747d16b9a24ad9a0a92acf64bf52cad37c82e6486d3
+asset|ksu_module_susfs_1.5.2+.zip|https://github.com/sidex15/susfs4ksu-module/releases/download/v1.5.2+_R28/ksu_module_susfs_1.5.2+.zip|v1.5.2+_R28|abcd6bf456ea8189298d9e496faa440201d90e4f0bd93b83c0527589001c9376
+asset|Magisk-v31.1.apk|https://github.com/topjohnwu/Magisk/releases/download/v31.1/Magisk-v31.1.apk|v31.1|89cefac0a318afa39fb3880c45c87b036c05bc1ebf02a7a715b7f8d7c26ac6e7
+git|KernelSU-Next|https://github.com/KernelSU-Next/KernelSU-Next|v3.1.0 / legacy-susfs-v2 (imported via RjTangpos kernel_realme_sm6150 d76228fad6c5)|-
+git|susfs4ksu|https://gitlab.com/simonpunk/susfs4ksu|kernel-4.14 @ 77905b5a071e6f3669e3b1814cea30147c0801da; integrated SUSFS v2.1.0 backports from RjTangpos history|77905b5a071e6f3669e3b1814cea30147c0801da
