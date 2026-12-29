@@ -30,10 +30,16 @@ if [ "$PROVIDER" = "ksu_next" ]; then
     grep -qx 'CONFIG_KSU_SUSFS=y' "$C" 2>/dev/null && ok "kernel .config CONFIG_KSU_SUSFS=y" || bad "kernel .config missing CONFIG_KSU_SUSFS=y"
     n="$(grep -cE ' (ksu_|susfs_)' "$PRODUCT/obj/KERNEL_OBJ/System.map" 2>/dev/null || true)"
     [ "${n:-0}" -gt 0 ] && ok "System.map has $n ksu_/susfs_ symbols" || bad "System.map has no ksu_/susfs_ symbols"
-    [ -f "$PRODUCT/product/app/KernelSU/KernelSU.apk" ] \
-      && ok "product image has KernelSU.apk" || bad "product image missing KernelSU.apk"
-    [ -f "$PRODUCT/product/etc/rmx1992-addons/ksu_module_susfs_1.5.2+.zip" ] \
-      && ok "product has SUSFS module zip" || bad "product missing SUSFS module zip"
+    if [ -f "$PRODUCT/product/app/KernelSU/KernelSU.apk" ] || [ -f "$PRODUCT/system/product/app/KernelSU/KernelSU.apk" ]; then
+      ok "product image has KernelSU.apk"
+    else
+      bad "product image missing KernelSU.apk"
+    fi
+    if [ -f "$PRODUCT/product/etc/rmx1992-addons/ksu_module_susfs_1.5.2+.zip" ] || [ -f "$PRODUCT/system/product/etc/rmx1992-addons/ksu_module_susfs_1.5.2+.zip" ]; then
+      ok "product has SUSFS module zip"
+    else
+      bad "product missing SUSFS module zip"
+    fi
   fi
 elif [ "$PROVIDER" = "magisk" ]; then
   git -C "$KERNEL" apply --reverse --check "$PATCH" 2>/dev/null && bad "kernel KSU/SUSFS patch still applied" || ok "kernel clean of KSU/SUSFS patch"
